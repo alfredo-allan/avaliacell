@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Piores Avaliações - AVALIACELL</title>
+    <!-- Bootstrap CSS -->
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="16x16"
+      href="../assets/icon1.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="../assets/icon2.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="48x48"
+      href="../assets/favicon.png"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="../assets/favicon/apple-icon.png"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Bootstrap Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css"
+    />
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../style/style.css" />
+    <style>
+      :root {
+        --bs-body-bg: #f8f9fa;
+        --bs-body-color: #212529;
+        --bs-primary: #6c757d;
+        --bs-secondary: #495057;
+      }
+
+      [data-bs-theme="dark"] {
+        --bs-body-bg: #212529;
+        --bs-body-color: #f8f9fa;
+        --bs-primary: #adb5bd;
+        --bs-secondary: #ced4da;
+      }
+
+      body {
+        font-family: "Sora", sans-serif;
+        background-color: var(--bs-body-bg);
+        color: var(--bs-body-color);
+        transition: all 0.3s ease;
+      }
+
+      .navbar-brand {
+        font-weight: 700;
+        font-size: 1.5rem;
+      }
+
+      .ranking-header {
+        background: linear-gradient(135deg, #dc3545, #c82333);
+        color: white;
+        padding: 3rem 0;
+        margin-bottom: 2rem;
+      }
+
+      .table-hover tbody tr:hover {
+        background-color: rgba(220, 53, 69, 0.1);
+        transform: translateY(-2px);
+        transition: all 0.2s ease;
+      }
+
+      .badge-ranking {
+        width: 35px;
+        height: 35px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        background: #dc3545;
+        color: white;
+      }
+
+      .price-down {
+        color: #dc3545;
+      }
+      .price-up {
+        color: #28a745;
+      }
+      .price-stable {
+        color: #6c757d;
+      }
+
+      .device-img {
+        width: 50px;
+        height: 50px;
+        object-fit: cover;
+        border-radius: 8px;
+      }
+
+      .theme-switcher {
+        cursor: pointer;
+        font-size: 1.2rem;
+        transition: transform 0.3s ease;
+      }
+
+      .theme-switcher:hover {
+        transform: rotate(180deg);
+      }
+
+      /* Alertas Section */
+      .alertas-section {
+        background-color: var(--bs-body-bg);
+        padding: 4rem 0;
+      }
+
+      .alerta-card {
+        border: none;
+        border-radius: 15px;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        height: 100%;
+        border-left: 4px solid #dc3545;
+      }
+
+      .alerta-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 25px rgba(220, 53, 69, 0.1);
+      }
+
+      @media (max-width: 768px) {
+        .table-responsive {
+          font-size: 0.875rem;
+        }
+
+        .device-img {
+          width: 40px;
+          height: 40px;
+        }
+
+        .badge-ranking {
+          width: 30px;
+          height: 30px;
+          font-size: 0.8rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+      <div class="container">
+        <a class="navbar-brand" href="../index.html">
+          <img src="../assets/image/logo.png" alt="" class="logo" />
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="../index.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="melhores-avaliacoes.html"
+                >Melhores Avaliações</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active" href="piores-avaliacoes.html"
+                >Piores Avaliações</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="documentacao.html">Documentação</a>
+            </li>
+            <li class="nav-item">
+              <span class="nav-link theme-switcher" id="themeSwitcher">
+                <i class="bi bi-sun-fill"></i>
+              </span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Ranking Header -->
+    <section class="ranking-header mt-5">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-md-12">
+            <h1 class="display-5 fw-bold">
+              <i class="bi bi-exclamation-triangle-fill me-3"></i>Piores
+              Avaliações
+            </h1>
+            <p class="lead mb-0">
+              Top 5 celulares com pior custo-benefício e maior desvalorização
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ranking Table -->
+    <section class="container mb-5">
+      <div class="card shadow-sm border-0">
+        <div class="card-header bg-transparent border-0 py-3">
+          <h5 class="card-title mb-0">
+            <i class="bi bi-table me-2"></i>Ranking de Piores Avaliados -
+            Novembro 2025
+          </h5>
+        </div>
+        <div class="card-body p-0">
+          <div class="table-responsive">
+            <table class="table table-hover table-striped mb-0">
+              <thead class="table-dark">
+                <tr>
+                  <th width="80">Posição</th>
+                  <th>Dispositivo</th>
+                  <th>Marca</th>
+                  <th>Ano</th>
+                  <th>Configuração</th>
+                  <th>Estado</th>
+                  <th>Valor de Revenda</th>
+                  <th>Tendência</th>
+                </tr>
+              </thead>
+              <tbody id="rankingTableBody">
+                <!-- Dados fixos - Piores Avaliações -->
+                <tr>
+                  <td>
+                    <span class="badge badge-ranking">1</span>
+                  </td>
+                  <td>
+                    <div class="d-flex align-items-center">
+                      <img
+                        src="https://via.placeholder.com/50x50/dc3545/ffffff?text=NK1"
+                        alt="Nokia 1"
+                        class="device-img me-3"
+                      />
+                      <div>
+                        <strong>Nokia 1.4</strong>
+                      </div>
+                    </div>
+                  </td>
+                  <td>Nokia</td>
+                  <td>2021</td>
+                  <td>
+                    <small>
+                      2GB RAM<br />
+                      32GB<br />
+                      Snapdragon 215
+                    </small>
+                  </td>
+                  <td>
+                    <span class="badge bg-secondary">Regular</span>
+                  </td>
+                  <td>
+                    <strong>R$ 250,00</strong>
+                  </td>
+                  <td>
+                    <i class="bi bi-arrow-down-circle price-down me-1"></i>
+                    <span class="price-down">Em baixa</span>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td>
+                    <span class="badge badge-ranking">2</span>
+                  </td>
+                  <td>
+                    <div class="d-flex align-items-center">
+                      <img
+                        src="https://via.placeholder.com/50x50/dc3545/ffffff?text=SM1"
+                        alt="Samsung M02"
+                        class="device-img me-3"
+                      />
+                      <div>
+                        <strong>Galaxy M02</strong>
+                      </div>
+                    </div>
+                  </td>
+                  <td>Samsung</td>
+                  <td>2021</td>
+                  <td>
+                    <small>
+                      3GB RAM<br />
+                      32GB<br />
+                      MediaTek MT6739
+                    </small>
+                  </td>
+                  <td>
+                    <span class="badge bg-warning">Bom</span>
+                  </td>
+                  <td>
+                    <strong>R$ 320,00</strong>
+                  </td>
+                  <td>
+                    <i class="bi bi-arrow-down-circle price-down me-1"></i>
+                    <span class="price-down">Em baixa</span>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td>
+                    <span class="badge badge-ranking">3</span>
+                  </td>
+                  <td>
+                    <div class="d-flex align-items-center">
+                      <img
+                        src="https://via.placeholder.com/50x50/dc3545/ffffff?text=ML1"
+                        alt="Motorola E6"
+                        class="device-img me-3"
+                      />
+                      <div>
+                        <strong>Moto E6i</strong>
+                      </div>
+                    </div>
+                  </td>
+                  <td>Motorola</td>
+                  <td>2021</td>
+                  <td>
+                    <small>
+                      2GB RAM<br />
+                      32GB<br />
+                      MediaTek Helio P22
+                    </small>
+                  </td>
+                  <td>
+                    <span class="badge bg-secondary">Regular</span>
+                  </td>
+                  <td>
+                    <strong>R$ 280,00</strong>
+                  </td>
+                  <td>
+                    <i class="bi bi-arrow-down-circle price-down me-1"></i>
+                    <span class="price-down">Em baixa</span>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td>
+                    <span class="badge badge-ranking">4</span>
+                  </td>
+                  <td>
+                    <div class="d-flex align-items-center">
+                      <img
+                        src="https://via.placeholder.com/50x50/dc3545/ffffff?text=LG1"
+                        alt="LG K22"
+                        class="device-img me-3"
+                      />
+                      <div>
+                        <strong>LG K22</strong>
+                      </div>
+                    </div>
+                  </td>
+                  <td>LG</td>
+                  <td>2020</td>
+                  <td>
+                    <small>
+                      2GB RAM<br />
+                      32GB<br />
+                      Snapdragon 215
+                    </small>
+                  </td>
+                  <td>
+                    <span class="badge bg-danger">Ruim</span>
+                  </td>
+                  <td>
+                    <strong>R$ 180,00</strong>
+                  </td>
+                  <td>
+                    <i class="bi bi-dash-circle price-stable me-1"></i>
+                    <span class="price-stable">Estável</span>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td>
+                    <span class="badge badge-ranking">5</span>
+                  </td>
+                  <td>
+                    <div class="d-flex align-items-center">
+                      <img
+                        src="https://via.placeholder.com/50x50/dc3545/ffffff?text=AL1"
+                        alt="Alcatel 1"
+                        class="device-img me-3"
+                      />
+                      <div>
+                        <strong>Alcatel 1B</strong>
+                      </div>
+                    </div>
+                  </td>
+                  <td>Alcatel</td>
+                  <td>2020</td>
+                  <td>
+                    <small>
+                      2GB RAM<br />
+                      16GB<br />
+                      Snapdragon 215
+                    </small>
+                  </td>
+                  <td>
+                    <span class="badge bg-danger">Ruim</span>
+                  </td>
+                  <td>
+                    <strong>R$ 150,00</strong>
+                  </td>
+                  <td>
+                    <i class="bi bi-arrow-down-circle price-down me-1"></i>
+                    <span class="price-down">Em baixa</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Alertas e Recomendações -->
+    <section class="alertas-section bg-light">
+      <div class="container">
+        <div class="row text-center mb-5">
+          <div class="col">
+            <h2 class="display-6 fw-bold">
+              <i class="bi bi-exclamation-octagon-fill text-danger me-3"></i>
+              Alertas do Mercado
+            </h2>
+            <p class="lead">
+              Cuidado com esses dispositivos na hora da revenda
+            </p>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <!-- Alerta 1 -->
+          <div class="col-lg-6">
+            <div class="card alerta-card shadow-sm">
+              <div class="card-body">
+                <div class="d-flex align-items-center mb-3">
+                  <i class="bi bi-phone-x fs-1 text-danger me-3"></i>
+                  <div>
+                    <h5 class="card-title mb-1">Baixa Procura</h5>
+                    <p class="text-muted mb-0">
+                      Dispositivos com pouca demanda
+                    </p>
+                  </div>
+                </div>
+                <p class="card-text">
+                  <strong>Nokia 1.4 e Alcatel 1B</strong> estão com procura
+                  muito baixa no mercado. Tempo médio de venda superior a 45
+                  dias. Evite estoque desses modelos.
+                </p>
+                <div class="mt-3">
+                  <span class="badge bg-danger">Alta Prioridade</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Alerta 2 -->
+          <div class="col-lg-6">
+            <div class="card alerta-card shadow-sm">
+              <div class="card-body">
+                <div class="d-flex align-items-center mb-3">
+                  <i class="bi bi-graph-down-arrow fs-1 text-danger me-3"></i>
+                  <div>
+                    <h5 class="card-title mb-1">Desvalorização Acelerada</h5>
+                    <p class="text-muted mb-0">
+                      Queda superior a 15% no trimestre
+                    </p>
+                  </div>
+                </div>
+                <p class="card-text">
+                  <strong>LG K22 e Moto E6i</strong> tiveram desvalorização
+                  acima da média. Preços caíram mais de 15% nos últimos 3 meses.
+                  Venda rápida recomendada.
+                </p>
+                <div class="mt-3">
+                  <span class="badge bg-warning">Média Prioridade</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Alerta 3 -->
+          <div class="col-lg-6">
+            <div class="card alerta-card shadow-sm">
+              <div class="card-body">
+                <div class="d-flex align-items-center mb-3">
+                  <i class="bi bi-tools fs-1 text-danger me-3"></i>
+                  <div>
+                    <h5 class="card-title mb-1">Problemas Técnicos</h5>
+                    <p class="text-muted mb-0">
+                      Alta taxa de retorno em assistência
+                    </p>
+                  </div>
+                </div>
+                <p class="card-text">
+                  <strong>Samsung Galaxy M02</strong> apresenta alta incidência
+                  de problemas na placa-mãe. Taxa de retorno em garantia de 8%.
+                  Cuidado na compra.
+                </p>
+                <div class="mt-3">
+                  <span class="badge bg-danger">Alta Prioridade</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Alerta 4 -->
+          <div class="col-lg-6">
+            <div class="card alerta-card shadow-sm">
+              <div class="card-body">
+                <div class="d-flex align-items-center mb-3">
+                  <i class="bi bi-cpu fs-1 text-danger me-3"></i>
+                  <div>
+                    <h5 class="card-title mb-1">Performance Insuficiente</h5>
+                    <p class="text-muted mb-0">Não atendem demandas atuais</p>
+                  </div>
+                </div>
+                <p class="card-text">
+                  Todos os dispositivos desta lista possuem
+                  <strong>performance limitada</strong>. Dificuldade em rodar
+                  aplicativos básicos. Baixa satisfação do usuário final.
+                </p>
+                <div class="mt-3">
+                  <span class="badge bg-warning">Média Prioridade</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-light py-4">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-6">
+            <img src="../assets/image/logo.png" alt="" class="logo" />
+            <p>
+              Seu portal para saber como está o mercado de dispositivos
+              eletrônicos.
+            </p>
+          </div>
+          <div class="col-md-6 text-md-end">
+            <p>
+              &copy; 2025 AVALIACELL - Projeto de Software. Todos os direitos
+              reservados.
+            </p>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+      // Theme Switcher
+      document
+        .getElementById("themeSwitcher")
+        .addEventListener("click", function () {
+          const html = document.documentElement;
+          const themeIcon = this.querySelector("i");
+
+          if (html.getAttribute("data-bs-theme") === "dark") {
+            html.removeAttribute("data-bs-theme");
+            themeIcon.className = "bi bi-sun-fill";
+          } else {
+            html.setAttribute("data-bs-theme", "dark");
+            themeIcon.className = "bi bi-moon-fill";
+          }
+        });
+
+      // Simula loading inicial (opcional)
+      document.addEventListener("DOMContentLoaded", function () {
+        console.log("Piores avaliações carregadas com sucesso!");
+      });
+    </script>
+  </body>
+</html>

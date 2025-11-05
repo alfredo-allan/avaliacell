@@ -1,0 +1,103 @@
+:root {
+  --bs-body-bg: #f8f9fa;
+  --bs-body-color: #212529;
+  --bs-primary: #6c757d;
+  --bs-secondary: #495057;
+}
+
+[data-bs-theme="dark"] {
+  --bs-body-bg: #212529;
+  --bs-body-color: #f8f9fa;
+  --bs-primary: #adb5bd;
+  --bs-secondary: #ced4da;
+}
+
+body {
+  font-family: "Sora", sans-serif;
+  background-color: var(--bs-body-bg);
+  color: var(--bs-body-color);
+  transition: all 0.3s ease;
+}
+
+.navbar-brand {
+  font-weight: 700;
+  font-size: 1.5rem;
+}
+
+.carousel-item {
+  height: 400px;
+  background-color: var(--bs-secondary);
+}
+
+.carousel-item img {
+  object-fit: cover;
+  height: 100%;
+  width: 100%;
+}
+
+.carousel-caption {
+  background: rgba(0, 0, 0, 0.5);
+  border-radius: 10px;
+  padding: 20px;
+}
+
+.video-section {
+  background-color: var(--bs-body-bg);
+  padding: 40px 0;
+}
+
+.video-container {
+  position: relative;
+  padding-bottom: 56.25%;
+  height: 0;
+  overflow: hidden;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.video-container iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+.content-text {
+  padding-left: 30px;
+}
+
+.theme-switcher {
+  cursor: pointer;
+  font-size: 1.2rem;
+  transition: transform 0.3s ease;
+}
+
+.theme-switcher:hover {
+  transform: rotate(180deg);
+}
+
+.modal-content {
+  background-color: var(--bs-body-bg);
+  color: var(--bs-body-color);
+}
+
+@media (max-width: 768px) {
+  .carousel-item {
+    height: 250px;
+  }
+
+  .content-text {
+    padding-left: 0;
+    padding-top: 30px;
+  }
+}
+
+.carousel-caption.d-none.d-md-block {
+  color: #ced4da;
+}
+
+.logo {
+  width: 140px;
+}

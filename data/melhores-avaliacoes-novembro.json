@@ -1,0 +1,306 @@
+{
+  "mes": "novembro",
+  "ano": 2025,
+  "dispositivos": [
+    {
+      "posicao": 1,
+      "marca": "Samsung",
+      "modelo": "Galaxy S24 Ultra",
+      "ano": 2024,
+      "imagem": "https://via.placeholder.com/50x50/6c757d/ffffff?text=S24U",
+      "configuracao": {
+        "ram": "12GB RAM",
+        "armazenamento": "512GB",
+        "processador": "Snapdragon 8 Gen 3"
+      },
+      "estado": "Excelente",
+      "valorRevenda": 4500.0,
+      "tendencia": "up"
+    },
+    {
+      "posicao": 2,
+      "marca": "Apple",
+      "modelo": "iPhone 15 Pro Max",
+      "ano": 2023,
+      "imagem": "https://via.placeholder.com/50x50/6c757d/ffffff?text=15PM",
+      "configuracao": {
+        "ram": "8GB RAM",
+        "armazenamento": "1TB",
+        "processador": "A17 Pro"
+      },
+      "estado": "Excelente",
+      "valorRevenda": 5200.0,
+      "tendencia": "stable"
+    },
+    {
+      "posicao": 3,
+      "marca": "Xiaomi",
+      "modelo": "13T Pro",
+      "ano": 2023,
+      "imagem": "https://via.placeholder.com/50x50/6c757d/ffffff?text=13TP",
+      "configuracao": {
+        "ram": "12GB RAM",
+        "armazenamento": "256GB",
+        "processador": "Dimensity 9200"
+      },
+      "estado": "Excelente",
+      "valorRevenda": 2800.0,
+      "tendencia": "up"
+    },
+    {
+      "posicao": 4,
+      "marca": "Motorola",
+      "modelo": "Edge 40 Neo",
+      "ano": 2023,
+      "imagem": "https://via.placeholder.com/50x50/6c757d/ffffff?text=EDGE",
+      "configuracao": {
+        "ram": "12GB RAM",
+        "armazenamento": "256GB",
+        "processador": "Dimensity 7030"
+      },
+      "estado": "Bom",
+      "valorRevenda": 1800.0,
+      "tendencia": "up"
+    },
+    {
+      "posicao": 5,
+      "marca": "Samsung",
+      "modelo": "Galaxy A54",
+      "ano": 2023,
+      "imagem": "https://via.placeholder.com/50x50/6c757d/ffffff?text=A54",
+      "configuracao": {
+        "ram": "8GB RAM",
+        "armazenamento": "256GB",
+        "processador": "Exynos 1380"
+      },
+      "estado": "Bom",
+      "valorRevenda": 1200.0,
+      "tendencia": "stable"
+    },
+    {
+      "posicao": 6,
+      "marca": "Apple",
+      "modelo": "iPhone 14",
+      "ano": 2022,
+      "imagem": "https://via.placeholder.com/50x50/6c757d/ffffff?text=14",
+      "configuracao": {
+        "ram": "6GB RAM",
+        "armazenamento": "128GB",
+        "processador": "A15 Bionic"
+      },
+      "estado": "Excelente",
+      "valorRevenda": 3200.0,
+      "tendencia": "down"
+    },
+    {
+      "posicao": 7,
+      "marca": "Xiaomi",
+      "modelo": "Poco F5",
+      "ano": 2023,
+      "imagem": "https://via.placeholder.com/50x50/6c757d/ffffff?text=F5",
+      "configuracao": {
+        "ram": "8GB RAM",
+        "armazenamento": "256GB",
+        "processador": "Snapdragon 7+ Gen 2"
+      },
+      "estado": "Bom",
+      "valorRevenda": 1600.0,
+      "tendencia": "up"
+    },
+    {
+      "posicao": 8,
+      "marca": "Samsung",
+      "modelo": "Galaxy Z Flip5",
+      "ano": 2023,
+      "imagem": "https://via.placeholder.com/50x50/6c757d/ffffff?text=ZFLIP",
+      "configuracao": {
+        "ram": "8GB RAM",
+        "armazenamento": "512GB",
+        "processador": "Snapdragon 8 Gen 2"
+      },
+      "estado": "Excelente",
+      "valorRevenda": 3800.0,
+      "tendencia": "stable"
+    },
+    {
+      "posicao": 9,
+      "marca": "Apple",
+      "modelo": "iPhone 13",
+      "ano": 2021,
+      "imagem": "https://via.placeholder.com/50x50/6c757d/ffffff?text=13",
+      "configuracao": {
+        "ram": "4GB RAM",
+        "armazenamento": "128GB",
+        "processador": "A15 Bionic"
+      },
+      "estado": "Bom",
+      "valorRevenda": 2200.0,
+      "tendencia": "down"
+    },
+    {
+      "posicao": 10,
+      "marca": "Motorola",
+      "modelo": "G84",
+      "ano": 2023,
+      "imagem": "https://via.placeholder.com/50x50/6c757d/ffffff?text=G84",
+      "configuracao": {
+        "ram": "12GB RAM",
+        "armazenamento": "256GB",
+        "processador": "Snapdragon 695"
+      },
+      "estado": "Bom",
+      "valorRevenda": 1100.0,
+      "tendencia": "up"
+    },
+    {
+      "posicao": 11,
+      "marca": "Samsung",
+      "modelo": "Galaxy S23 FE",
+      "ano": 2023,
+      "imagem": "https://via.placeholder.com/50x50/6c757d/ffffff?text=S23FE",
+      "configuracao": {
+        "ram": "8GB RAM",
+        "armazenamento": "256GB",
+        "processador": "Exynos 2200"
+      },
+      "estado": "Excelente",
+      "valorRevenda": 2400.0,
+      "tendencia": "stable"
+    },
+    {
+      "posicao": 12,
+      "marca": "Xiaomi",
+      "modelo": "Redmi Note 12",
+      "ano": 2023,
+      "imagem": "https://via.placeholder.com/50x50/6c757d/ffffff?text=RN12",
+      "configuracao": {
+        "ram": "6GB RAM",
+        "armazenamento": "128GB",
+        "processador": "Snapdragon 685"
+      },
+      "estado": "Bom",
+      "valorRevenda": 900.0,
+      "tendencia": "up"
+    },
+    {
+      "posicao": 13,
+      "marca": "Apple",
+      "modelo": "iPhone SE 2022",
+      "ano": 2022,
+      "imagem": "https://via.placeholder.com/50x50/6c757d/ffffff?text=SE",
+      "configuracao": {
+        "ram": "4GB RAM",
+        "armazenamento": "64GB",
+        "processador": "A15 Bionic"
+      },
+      "estado": "Regular",
+      "valorRevenda": 1500.0,
+      "tendencia": "down"
+    },
+    {
+      "posicao": 14,
+      "marca": "Samsung",
+      "modelo": "Galaxy A14",
+      "ano": 2023,
+      "imagem": "https://via.placeholder.com/50x50/6c757d/ffffff?text=A14",
+      "configuracao": {
+        "ram": "4GB RAM",
+        "armazenamento": "64GB",
+        "processador": "Helio G80"
+      },
+      "estado": "Regular",
+      "valorRevenda": 600.0,
+      "tendencia": "stable"
+    },
+    {
+      "posicao": 15,
+      "marca": "Motorola",
+      "modelo": "E32",
+      "ano": 2023,
+      "imagem": "https://via.placeholder.com/50x50/6c757d/ffffff?text=E32",
+      "configuracao": {
+        "ram": "4GB RAM",
+        "armazenamento": "64GB",
+        "processador": "Unisoc T606"
+      },
+      "estado": "Regular",
+      "valorRevenda": 500.0,
+      "tendencia": "down"
+    },
+    {
+      "posicao": 16,
+      "marca": "Xiaomi",
+      "modelo": "11T",
+      "ano": 2021,
+      "imagem": "https://via.placeholder.com/50x50/6c757d/ffffff?text=11T",
+      "configuracao": {
+        "ram": "8GB RAM",
+        "armazenamento": "128GB",
+        "processador": "Dimensity 1200"
+      },
+      "estado": "Bom",
+      "valorRevenda": 1300.0,
+      "tendencia": "down"
+    },
+    {
+      "posicao": 17,
+      "marca": "Samsung",
+      "modelo": "Galaxy Z Fold4",
+      "ano": 2022,
+      "imagem": "https://via.placeholder.com/50x50/6c757d/ffffff?text=ZFOLD",
+      "configuracao": {
+        "ram": "12GB RAM",
+        "armazenamento": "256GB",
+        "processador": "Snapdragon 8+ Gen 1"
+      },
+      "estado": "Excelente",
+      "valorRevenda": 4200.0,
+      "tendencia": "stable"
+    },
+    {
+      "posicao": 18,
+      "marca": "Apple",
+      "modelo": "iPhone 12 Pro",
+      "ano": 2020,
+      "imagem": "https://via.placeholder.com/50x50/6c757d/ffffff?text=12P",
+      "configuracao": {
+        "ram": "6GB RAM",
+        "armazenamento": "128GB",
+        "processador": "A14 Bionic"
+      },
+      "estado": "Bom",
+      "valorRevenda": 2800.0,
+      "tendencia": "down"
+    },
+    {
+      "posicao": 19,
+      "marca": "Motorola",
+      "modelo": "Razr 40",
+      "ano": 2023,
+      "imagem": "https://via.placeholder.com/50x50/6c757d/ffffff?text=RAZR",
+      "configuracao": {
+        "ram": "8GB RAM",
+        "armazenamento": "256GB",
+        "processador": "Snapdragon 7 Gen 1"
+      },
+      "estado": "Excelente",
+      "valorRevenda": 2900.0,
+      "tendencia": "up"
+    },
+    {
+      "posicao": 20,
+      "marca": "Xiaomi",
+      "modelo": "12 Lite",
+      "ano": 2022,
+      "imagem": "https://via.placeholder.com/50x50/6c757d/ffffff?text=12L",
+      "configuracao": {
+        "ram": "8GB RAM",
+        "armazenamento": "128GB",
+        "processador": "Snapdragon 778G"
+      },
+      "estado": "Bom",
+      "valorRevenda": 1400.0,
+      "tendencia": "stable"
+    }
+  ]
+}

@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sobre o Projeto - AVALIACELL</title>
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="16x16"
+      href="../assets/icon1.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="../assets/icon2.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="48x48"
+      href="../assets/favicon.png"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="../assets/favicon/apple-icon.png"
+    />
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Bootstrap Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css"
+    />
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../style/style.css" />
+    <style>
+      :root {
+        --bs-body-bg: #f8f9fa;
+        --bs-body-color: #212529;
+        --bs-primary: #6c757d;
+        --bs-secondary: #495057;
+      }
+
+      [data-bs-theme="dark"] {
+        --bs-body-bg: #212529;
+        --bs-body-color: #f8f9fa;
+        --bs-primary: #adb5bd;
+        --bs-secondary: #ced4da;
+      }
+
+      body {
+        font-family: "Sora", sans-serif;
+        background-color: var(--bs-body-bg);
+        color: var(--bs-body-color);
+        transition: all 0.3s ease;
+      }
+
+      .navbar-brand {
+        font-weight: 700;
+        font-size: 1.5rem;
+      }
+
+      .project-header {
+        background: linear-gradient(135deg, #6c757d, #495057);
+        color: white;
+        padding: 4rem 0;
+        margin-bottom: 3rem;
+      }
+
+      .tech-card {
+        border: none;
+        border-radius: 15px;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        height: 100%;
+        border-left: 4px solid #6c757d;
+      }
+
+      .tech-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 25px rgba(108, 117, 125, 0.1);
+      }
+
+      .team-card {
+        border: none;
+        border-radius: 15px;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        height: 100%;
+      }
+
+      .team-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+      }
+
+      .role-badge {
+        font-size: 0.75rem;
+      }
+
+      .process-step {
+        border-left: 3px solid #6c757d;
+        padding-left: 1.5rem;
+        margin-bottom: 2rem;
+      }
+
+      .theme-switcher {
+        cursor: pointer;
+        font-size: 1.2rem;
+        transition: transform 0.3s ease;
+      }
+
+      .theme-switcher:hover {
+        transform: rotate(180deg);
+      }
+
+      @media (max-width: 768px) {
+        .process-step {
+          border-left: none;
+          border-top: 3px solid #6c757d;
+          padding-left: 0;
+          padding-top: 1rem;
+          margin-left: 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+      <div class="container">
+        <a class="navbar-brand" href="../index.html">
+          <img src="../assets/image/logo.png" alt="" class="logo" />
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="../index.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="melhores-avaliacoes.html"
+                >Melhores Avaliações</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="piores-avaliacoes.html"
+                >Piores Avaliações</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="./documentacao.html"
+                >Consultar Avaliação</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active" href="sobre-projeto.html"
+                >Sobre o Projeto</a
+              >
+            </li>
+            <li class="nav-item">
+              <span class="nav-link theme-switcher" id="themeSwitcher">
+                <i class="bi bi-sun-fill"></i>
+              </span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Project Header -->
+    <section class="project-header mt-5">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-lg-8">
+            <h1 class="display-4 fw-bold">
+              <i class="bi bi-info-circle-fill me-3"></i>Sobre o Projeto
+            </h1>
+            <p class="lead mb-0">
+              Documentação técnica e informações sobre o desenvolvimento do
+              AVALIACELL
+            </p>
+          </div>
+          <div class="col-lg-4 text-lg-end">
+            <div class="badge bg-light text-dark fs-6 p-3">
+              <i class="bi bi-git me-2"></i>
+              Versão 1.0 - MVP
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visão Geral -->
+    <section class="container mb-5">
+      <div class="row">
+        <div class="col-lg-8 mx-auto">
+          <div class="card border-0 shadow-sm">
+            <div class="card-body p-4">
+              <h3 class="card-title mb-4">
+                <i class="bi bi-eye-fill text-primary me-2"></i>Visão Geral do
+                Projeto
+              </h3>
+              <p class="card-text lead">
+                O <strong>AVALIACELL</strong> é uma plataforma transparente e
+                popular na área de dispositivos móveis, desenvolvida para
+                fornecer avaliações precisas baseadas em dados de especialistas
+                do mercado.
+              </p>
+              <div class="row mt-4">
+                <div class="col-md-6">
+                  <h5><i class="bi bi-target text-success me-2"></i>Missão</h5>
+                  <p>
+                    Fornecer avaliações transparentes e precisas de dispositivos
+                    móveis, baseadas em dados reais de especialistas.
+                  </p>
+                </div>
+                <div class="col-md-6">
+                  <h5><i class="bi bi-eye text-info me-2"></i>Visão</h5>
+                  <p>
+                    Ser a plataforma de referência em avaliações de dispositivos
+                    móveis no mercado brasileiro.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stack Tecnológica -->
+    <section class="container mb-5">
+      <h2 class="text-center mb-5">
+        <i class="bi bi-cpu-fill me-3"></i>Stack Tecnológica
+      </h2>
+      <div class="row g-4">
+        <div class="col-lg-6">
+          <div class="card tech-card shadow-sm">
+            <div class="card-body p-4">
+              <div class="d-flex align-items-center mb-3">
+                <i class="bi bi-window-sidebar fs-1 text-primary me-3"></i>
+                <div>
+                  <h4 class="card-title mb-1">Frontend</h4>
+                  <p class="text-muted mb-0">Interface do usuário</p>
+                </div>
+              </div>
+              <ul class="list-unstyled">
+                <li class="mb-2">
+                  <i class="bi bi-check-circle-fill text-success me-2"></i>
+                  <strong>Bootstrap 5.3</strong> - Framework CSS
+                </li>
+                <li class="mb-2">
+                  <i class="bi bi-check-circle-fill text-success me-2"></i>
+                  <strong>JavaScript ES6+</strong> - Interatividade
+                </li>
+                <li class="mb-2">
+                  <i class="bi bi-check-circle-fill text-success me-2"></i>
+                  <strong>HTML5</strong> - Estrutura semântica
+                </li>
+                <li class="mb-2">
+                  <i class="bi bi-check-circle-fill text-success me-2"></i>
+                  <strong>CSS3</strong> - Estilização avançada
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="card tech-card shadow-sm">
+            <div class="card-body p-4">
+              <div class="d-flex align-items-center mb-3">
+                <i class="bi bi-server fs-1 text-success me-3"></i>
+                <div>
+                  <h4 class="card-title mb-1">Backend</h4>
+                  <p class="text-muted mb-0">Processamento e dados</p>
+                </div>
+              </div>
+              <ul class="list-unstyled">
+                <li class="mb-2">
+                  <i class="bi bi-check-circle-fill text-success me-2"></i>
+                  <strong>Python 3.11+</strong> - Linguagem principal
+                </li>
+                <li class="mb-2">
+                  <i class="bi bi-check-circle-fill text-success me-2"></i>
+                  <strong>Flask</strong> - Framework web
+                </li>
+                <li class="mb-2">
+                  <i class="bi bi-check-circle-fill text-success me-2"></i>
+                  <strong>FastAPI</strong> - API moderna e rápida
+                </li>
+                <li class="mb-2">
+                  <i class="bi bi-check-circle-fill text-success me-2"></i>
+                  <strong>SQLite/PostgreSQL</strong> - Banco de dados
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Processo de Desenvolvimento -->
+    <section class="container mb-5">
+      <h2 class="text-center mb-5">
+        <i class="bi bi-diagram-3-fill me-3"></i>Processo de Desenvolvimento
+      </h2>
+      <div class="row">
+        <div class="col-lg-10 mx-auto">
+          <div class="process-step">
+            <h4 class="text-primary">
+              <i class="bi bi-clipboard2-data-fill me-2"></i>Coleta de Dados
+            </h4>
+            <p class="mb-3">
+              <strong
+                >Mensalmente recebemos formulários de técnicos
+                especialistas</strong
+              >
+              contendo avaliações detalhadas sobre dispositivos móveis. Nossos
+              analistas consolidam essas informações no sistema.
+            </p>
+            <div class="badge bg-primary">Dados Verificados</div>
+          </div>
+
+          <div class="process-step">
+            <h4 class="text-success">
+              <i class="bi bi-graph-up-arrow me-2"></i>Análise e Processamento
+            </h4>
+            <p class="mb-3">
+              Os dados são processados através de
+              <strong>algoritmos especializados</strong> que consideram
+              múltiplos fatores: estado de conservação, tempo de uso,
+              desempenho, e tendências de mercado.
+            </p>
+            <div class="badge bg-success">Processamento Automatizado</div>
+          </div>
+
+          <div class="process-step">
+            <h4 class="text-info">
+              <i class="bi bi-speedometer2 me-2"></i>Geração de Relatórios
+            </h4>
+            <p class="mb-3">
+              São produzidos
+              <strong>relatórios mensais transparentes</strong> mostrando as
+              melhores e piores avaliações. Somente dados avaliados por
+              especialistas são considerados.
+            </p>
+            <div class="badge bg-info">Transparência Total</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Equipe de Desenvolvimento -->
+    <section class="container mb-5">
+      <h2 class="text-center mb-5">
+        <i class="bi bi-people-fill me-3"></i>Equipe de Desenvolvimento
+      </h2>
+      <div class="row g-4">
+        <!-- Líder de Produto -->
+        <div class="col-lg-6">
+          <div class="card team-card shadow-sm">
+            <div class="card-body p-4">
+              <div class="d-flex align-items-center mb-3">
+                <div
+                  class="bg-primary rounded-circle d-flex align-items-center justify-content-center me-3"
+                  style="width: 60px; height: 60px"
+                >
+                  <i class="bi bi-person-badge-fill text-white fs-4"></i>
+                </div>
+                <div>
+                  <h5 class="card-title mb-1">Gustavo Zonato</h5>
+                  <span class="badge bg-primary role-badge"
+                    >Líder de Produto / Analista de Negócios</span
+                  >
+                </div>
+              </div>
+              <ul class="list-unstyled small">
+                <li class="mb-1">
+                  <i class="bi bi-check me-2"></i>Definição da ideia e proposta
+                  de valor
+                </li>
+                <li class="mb-1">
+                  <i class="bi bi-check me-2"></i>Modelo de ciclo de vida
+                </li>
+                <li class="mb-1">
+                  <i class="bi bi-check me-2"></i>Histórias de usuário
+                </li>
+                <li class="mb-1">
+                  <i class="bi bi-check me-2"></i>Liderança da apresentação
+                  final
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Analista de Requisitos -->
+        <div class="col-lg-6">
+          <div class="card team-card shadow-sm">
+            <div class="card-body p-4">
+              <div class="d-flex align-items-center mb-3">
+                <div
+                  class="bg-success rounded-circle d-flex align-items-center justify-content-center me-3"
+                  style="width: 60px; height: 60px"
+                >
+                  <i class="bi bi-clipboard-data-fill text-white fs-4"></i>
+                </div>
+                <div>
+                  <h5 class="card-title mb-1">Gustavo Silva</h5>
+                  <span class="badge bg-success role-badge"
+                    >Analista de Requisitos</span
+                  >
+                </div>
+              </div>
+              <ul class="list-unstyled small">
+                <li class="mb-1">
+                  <i class="bi bi-check me-2"></i>Requisitos funcionais e
+                  não-funcionais
+                </li>
+                <li class="mb-1">
+                  <i class="bi bi-check me-2"></i>Definição de funções da equipe
+                </li>
+                <li class="mb-1">
+                  <i class="bi bi-check me-2"></i>Escopo mínimo viável (MVP)
+                </li>
+                <li class="mb-1">
+                  <i class="bi bi-check me-2"></i>Protótipo e mockups
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Desenvolvedor Principal -->
+        <div class="col-lg-6">
+          <div class="card team-card shadow-sm">
+            <div class="card-body p-4">
+              <div class="d-flex align-items-center mb-3">
+                <div
+                  class="bg-warning rounded-circle d-flex align-items-center justify-content-center me-3"
+                  style="width: 60px; height: 60px"
+                >
+                  <i class="bi bi-code-slash text-white fs-4"></i>
+                </div>
+                <div>
+                  <h5 class="card-title mb-1">Alfredo</h5>
+                  <span class="badge bg-warning role-badge"
+                    >Desenvolvedor Principal</span
+                  >
+                </div>
+              </div>
+              <ul class="list-unstyled small">
+                <li class="mb-1">
+                  <i class="bi bi-check me-2"></i>Stack tecnológica
+                </li>
+                <li class="mb-1">
+                  <i class="bi bi-check me-2"></i>Implementação do produto final
+                </li>
+                <li class="mb-1">
+                  <i class="bi bi-check me-2"></i>Desenvolvimento
+                  frontend/backend
+                </li>
+                <li class="mb-1">
+                  <i class="bi bi-check me-2"></i>Preparação para demonstração
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Qualidade e Documentação -->
+        <div class="col-lg-6">
+          <div class="card team-card shadow-sm">
+            <div class="card-body p-4">
+              <div class="d-flex align-items-center mb-3">
+                <div
+                  class="bg-info rounded-circle d-flex align-items-center justify-content-center me-3"
+                  style="width: 60px; height: 60px"
+                >
+                  <i class="bi bi-file-earmark-check-fill text-white fs-4"></i>
+                </div>
+                <div>
+                  <h5 class="card-title mb-1">Rian</h5>
+                  <span class="badge bg-info role-badge"
+                    >Qualidade e Documentação</span
+                  >
+                </div>
+              </div>
+              <ul class="list-unstyled small">
+                <li class="mb-1">
+                  <i class="bi bi-check me-2"></i>Revisão e validação
+                </li>
+                <li class="mb-1">
+                  <i class="bi bi-check me-2"></i>Documentação do projeto
+                </li>
+                <li class="mb-1">
+                  <i class="bi bi-check me-2"></i>Prevenção de erros
+                </li>
+                <li class="mb-1">
+                  <i class="bi bi-check me-2"></i>Preparação da entrega
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Características do Sistema -->
+    <section class="container mb-5">
+      <div class="row">
+        <div class="col-lg-10 mx-auto">
+          <div class="card border-0 bg-light">
+            <div class="card-body p-5">
+              <h3 class="text-center mb-4">
+                <i class="bi bi-star-fill text-warning me-2"></i>
+                Características Principais
+              </h3>
+              <div class="row text-center">
+                <div class="col-md-4 mb-4">
+                  <i class="bi bi-shield-check fs-1 text-success mb-3"></i>
+                  <h5>Dados Verificados</h5>
+                  <p class="text-muted">
+                    Somente informações de especialistas credenciados
+                  </p>
+                </div>
+                <div class="col-md-4 mb-4">
+                  <i class="bi bi-graph-up fs-1 text-primary mb-3"></i>
+                  <h5>Transparência</h5>
+                  <p class="text-muted">Processo aberto e metodologia clara</p>
+                </div>
+                <div class="col-md-4 mb-4">
+                  <i class="bi bi-arrow-repeat fs-1 text-info mb-3"></i>
+                  <h5>Atualização Mensal</h5>
+                  <p class="text-muted">
+                    Dados sempre refletem a realidade do mercado
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-light py-4">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-6">
+            <img src="../assets/image/logo.png" alt="" class="logo" />
+            <p>
+              Seu portal para saber como está o mercado de dispositivos
+              eletrônicos.
+            </p>
+          </div>
+          <div class="col-md-6 text-md-end">
+            <p>
+              &copy; 2025 AVALIACELL - Projeto de Software. Todos os direitos
+              reservados.
+            </p>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+      // Theme Switcher
+      document
+        .getElementById("themeSwitcher")
+        .addEventListener("click", function () {
+          const html = document.documentElement;
+          const themeIcon = this.querySelector("i");
+
+          if (html.getAttribute("data-bs-theme") === "dark") {
+            html.removeAttribute("data-bs-theme");
+            themeIcon.className = "bi bi-sun-fill";
+          } else {
+            html.setAttribute("data-bs-theme", "dark");
+            themeIcon.className = "bi bi-moon-fill";
+          }
+        });
+    </script>
+  </body>
+</html>

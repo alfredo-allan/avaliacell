@@ -1,0 +1,81 @@
+{
+  "mes": "outubro",
+  "ano": 2025,
+  "dispositivos": [
+    {
+      "posicao": 1,
+      "marca": "Apple",
+      "modelo": "iPhone 15 Pro Max",
+      "ano": 2023,
+      "imagem": "https://via.placeholder.com/50x50/6c757d/ffffff?text=15PM",
+      "configuracao": {
+        "ram": "8GB RAM",
+        "armazenamento": "1TB",
+        "processador": "A17 Pro"
+      },
+      "estado": "Excelente",
+      "valorRevenda": 5400.0,
+      "tendencia": "stable"
+    },
+    {
+      "posicao": 2,
+      "marca": "Samsung",
+      "modelo": "Galaxy S24 Ultra",
+      "ano": 2024,
+      "imagem": "https://via.placeholder.com/50x50/6c757d/ffffff?text=S24U",
+      "configuracao": {
+        "ram": "12GB RAM",
+        "armazenamento": "512GB",
+        "processador": "Snapdragon 8 Gen 3"
+      },
+      "estado": "Excelente",
+      "valorRevenda": 4300.0,
+      "tendencia": "up"
+    },
+    {
+      "posicao": 3,
+      "marca": "Samsung",
+      "modelo": "Galaxy Z Fold4",
+      "ano": 2022,
+      "imagem": "https://via.placeholder.com/50x50/6c757d/ffffff?text=ZFOLD",
+      "configuracao": {
+        "ram": "12GB RAM",
+        "armazenamento": "256GB",
+        "processador": "Snapdragon 8+ Gen 1"
+      },
+      "estado": "Excelente",
+      "valorRevenda": 4300.0,
+      "tendencia": "stable"
+    },
+    {
+      "posicao": 4,
+      "marca": "Xiaomi",
+      "modelo": "13T Pro",
+      "ano": 2023,
+      "imagem": "https://via.placeholder.com/50x50/6c757d/ffffff?text=13TP",
+      "configuracao": {
+        "ram": "12GB RAM",
+        "armazenamento": "256GB",
+        "processador": "Dimensity 9200"
+      },
+      "estado": "Excelente",
+      "valorRevenda": 2700.0,
+      "tendencia": "up"
+    },
+    {
+      "posicao": 5,
+      "marca": "Motorola",
+      "modelo": "Edge 40 Neo",
+      "ano": 2023,
+      "imagem": "https://via.placeholder.com/50x50/6c757d/ffffff?text=EDGE",
+      "configuracao": {
+        "ram": "12GB RAM",
+        "armazenamento": "256GB",
+        "processador": "Dimensity 7030"
+      },
+      "estado": "Bom",
+      "valorRevenda": 1700.0,
+      "tendencia": "up"
+    }
+  ]
+}

@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Melhores Avaliações - AVALIACELL</title>
+    <!-- Bootstrap CSS -->
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="16x16"
+      href="../assets/icon1.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="../assets/icon2.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="48x48"
+      href="../assets/favicon.png"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="../assets/favicon/apple-icon.png"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Bootstrap Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css"
+    />
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../style/style.css" />
+    <style>
+      :root {
+        --bs-body-bg: #f8f9fa;
+        --bs-body-color: #212529;
+        --bs-primary: #6c757d;
+        --bs-secondary: #495057;
+      }
+
+      [data-bs-theme="dark"] {
+        --bs-body-bg: #212529;
+        --bs-body-color: #f8f9fa;
+        --bs-primary: #adb5bd;
+        --bs-secondary: #ced4da;
+      }
+
+      body {
+        font-family: "Sora", sans-serif;
+        background-color: var(--bs-body-bg);
+        color: var(--bs-body-color);
+        transition: all 0.3s ease;
+      }
+
+      .navbar-brand {
+        font-weight: 700;
+        font-size: 1.5rem;
+      }
+
+      .ranking-header {
+        background: linear-gradient(135deg, #6c757d, #495057);
+        color: white;
+        padding: 3rem 0;
+        margin-bottom: 2rem;
+      }
+
+      .table-hover tbody tr:hover {
+        background-color: rgba(108, 117, 125, 0.1);
+        transform: translateY(-2px);
+        transition: all 0.2s ease;
+      }
+
+      .badge-ranking {
+        width: 35px;
+        height: 35px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+      }
+
+      .badge-1 {
+        background: linear-gradient(135deg, #ffd700, #ffa500);
+        color: #000;
+      }
+      .badge-2 {
+        background: linear-gradient(135deg, #c0c0c0, #a0a0a0);
+        color: #000;
+      }
+      .badge-3 {
+        background: linear-gradient(135deg, #cd7f32, #a66a2a);
+        color: #000;
+      }
+      .badge-4-10 {
+        background: #6c757d;
+        color: white;
+      }
+
+      .price-up {
+        color: #28a745;
+      }
+      .price-down {
+        color: #dc3545;
+      }
+      .price-stable {
+        color: #6c757d;
+      }
+
+      .device-img {
+        width: 50px;
+        height: 50px;
+        object-fit: cover;
+        border-radius: 8px;
+      }
+
+      .loading-container {
+        height: 300px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .theme-switcher {
+        cursor: pointer;
+        font-size: 1.2rem;
+        transition: transform 0.3s ease;
+      }
+
+      .theme-switcher:hover {
+        transform: rotate(180deg);
+      }
+
+      .month-selector {
+        max-width: 300px;
+      }
+
+      /* Opiniões Section */
+      .opinioes-section {
+        background-color: var(--bs-body-bg);
+        padding: 4rem 0;
+      }
+
+      .opiniao-card {
+        border: none;
+        border-radius: 15px;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        height: 100%;
+      }
+
+      .opiniao-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+      }
+
+      .revendedor-avatar {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        object-fit: cover;
+      }
+
+      .estrelas {
+        color: #ffc107;
+      }
+
+      .badge-experiencia {
+        font-size: 0.75rem;
+      }
+
+      @media (max-width: 768px) {
+        .table-responsive {
+          font-size: 0.875rem;
+        }
+
+        .device-img {
+          width: 40px;
+          height: 40px;
+        }
+
+        .badge-ranking {
+          width: 30px;
+          height: 30px;
+          font-size: 0.8rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+      <div class="container">
+        <a class="navbar-brand" href="../index.html">
+          <img src="../assets/image/logo.png" alt="" class="logo" />
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="../index.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active" href="melhores-avaliacoes.html"
+                >Melhores Avaliações</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="../pages/piores-avaliacoes.html"
+                >Piores Avaliações</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="documentacao.html">Documentação</a>
+            </li>
+            <li class="nav-item">
+              <span class="nav-link theme-switcher" id="themeSwitcher">
+                <i class="bi bi-sun-fill"></i>
+              </span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Ranking Header -->
+    <section class="ranking-header mt-5">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-md-8">
+            <h1 class="display-5 fw-bold">
+              <i class="bi bi-trophy-fill me-3"></i>Melhores Avaliações
+            </h1>
+            <p class="lead mb-0">
+              Top 20 celulares com melhor custo-benefício do mercado
+            </p>
+          </div>
+          <div class="col-md-4">
+            <div class="month-selector ms-auto">
+              <label for="monthSelect" class="form-label text-white"
+                >Selecione o Mês:</label
+              >
+              <select class="form-select" id="monthSelect">
+                <option value="novembro">Novembro 2025</option>
+                <option value="outubro">Outubro 2025</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ranking Table -->
+    <section class="container mb-5">
+      <div class="card shadow-sm border-0">
+        <div class="card-header bg-transparent border-0 py-3">
+          <h5 class="card-title mb-0">
+            <i class="bi bi-table me-2"></i>Ranking de Melhores Avaliados
+          </h5>
+        </div>
+        <div class="card-body p-0">
+          <div class="table-responsive">
+            <table class="table table-hover table-striped mb-0">
+              <thead class="table-dark">
+                <tr>
+                  <th width="80">Posição</th>
+                  <th>Dispositivo</th>
+                  <th>Marca</th>
+                  <th>Ano</th>
+                  <th>Configuração</th>
+                  <th>Estado</th>
+                  <th>Valor de Revenda</th>
+                  <th>Tendência</th>
+                </tr>
+              </thead>
+              <tbody id="rankingTableBody">
+                <!-- Loading State -->
+                <tr id="loadingRow">
+                  <td colspan="8" class="text-center">
+                    <div class="loading-container">
+                      <div class="text-center">
+                        <div
+                          class="spinner-border text-primary mb-3"
+                          role="status"
+                        >
+                          <span class="visually-hidden">Carregando...</span>
+                        </div>
+                        <p class="text-muted">Carregando ranking...</p>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Opiniões de Revendedores -->
+    <section class="opinioes-section bg-light">
+      <div class="container">
+        <div class="row text-center mb-5">
+          <div class="col">
+            <h2 class="display-6 fw-bold">
+              <i class="bi bi-chat-quote-fill text-primary me-3"></i>
+              Opiniões dos Revendedores
+            </h2>
+            <p class="lead">O que os especialistas do mercado estão dizendo</p>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <!-- Revendedor 1 -->
+          <div class="col-lg-4 col-md-6">
+            <div class="card opiniao-card shadow-sm">
+              <div class="card-body">
+                <div class="d-flex align-items-center mb-3">
+                  <!-- <img
+                    src="https://via.placeholder.com/60x60/6c757d/ffffff?text=CR"
+                    alt="Carlos Rodrigues"
+                    class="revendedor-avatar me-3"
+                  /> -->
+                  <div>
+                    <h6 class="mb-1">Carlos Rodrigues</h6>
+                    <div class="estrelas mb-1">
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-half"></i>
+                    </div>
+                    <span class="badge bg-primary badge-experiencia"
+                      >12 anos</span
+                    >
+                  </div>
+                </div>
+                <p class="card-text">
+                  "O Galaxy S24 Ultra está com uma valorização impressionante.
+                  Vejo clientes dispostos a pagar até 15% a mais pela versão
+                  512GB. Excelente custo-benefício para revenda."
+                </p>
+                <div class="mt-3">
+                  <small class="text-muted">
+                    <i class="bi bi-building me-1"></i>TechCell Comércio
+                  </small>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Revendedor 2 -->
+          <div class="col-lg-4 col-md-6">
+            <div class="card opiniao-card shadow-sm">
+              <div class="card-body">
+                <div class="d-flex align-items-center mb-3">
+                  <!-- <img
+                    src="https://via.placeholder.com/60x60/495057/ffffff?text=AS"
+                    alt="Amanda Santos"
+                    class="revendedor-avatar me-3"
+                  /> -->
+                  <div>
+                    <h6 class="mb-1">Amanda Santos</h6>
+                    <div class="estrelas mb-1">
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                    </div>
+                    <span class="badge bg-success badge-experiencia"
+                      >8 anos</span
+                    >
+                  </div>
+                </div>
+                <p class="card-text">
+                  "iPhone 15 Pro Max mantém valor mesmo após 2 anos. A procura
+                  por iPhones seminovos nunca diminui. Recomendo estoque para o
+                  período pós-natalino."
+                </p>
+                <div class="mt-3">
+                  <small class="text-muted">
+                    <i class="bi bi-phone me-1"></i>iStore Premium
+                  </small>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Revendedor 3 -->
+          <div class="col-lg-4 col-md-6">
+            <div class="card opiniao-card shadow-sm">
+              <div class="card-body">
+                <div class="d-flex align-items-center mb-3">
+                  <!-- <img
+                    src="https://via.placeholder.com/60x60/6c757d/ffffff?text=RM"
+                    alt="Ricardo Mendes"
+                    class="revendedor-avatar me-3"
+                  /> -->
+                  <div>
+                    <h6 class="mb-1">Ricardo Mendes</h6>
+                    <div class="estrelas mb-1">
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star"></i>
+                    </div>
+                    <span class="badge bg-warning badge-experiencia"
+                      >5 anos</span
+                    >
+                  </div>
+                </div>
+                <p class="card-text">
+                  "Xiaomi 13T Pro está surpreendendo! Custo-benefício excelente
+                  e baixa taxa de retorno. Perfeito para quem busca performance
+                  sem pagar caro em Apple/Samsung."
+                </p>
+                <div class="mt-3">
+                  <small class="text-muted">
+                    <i class="bi bi-shop me-1"></i>Mendes Eletrônicos
+                  </small>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Revendedor 4 -->
+          <div class="col-lg-4 col-md-6">
+            <div class="card opiniao-card shadow-sm">
+              <div class="card-body">
+                <div class="d-flex align-items-center mb-3">
+                  <!-- <img
+                    src="https://via.placeholder.com/60x60/495057/ffffff?text=FS"
+                    alt="Fernanda Silva"
+                    class="revendedor-avatar me-3"
+                  /> -->
+                  <div>
+                    <h6 class="mb-1">Fernanda Silva</h6>
+                    <div class="estrelas mb-1">
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                    </div>
+                    <span class="badge bg-info badge-experiencia">10 anos</span>
+                  </div>
+                </div>
+                <p class="card-text">
+                  "Motorola Edge 40 Neo é o queridinho do momento. Design
+                  atraente e preço acessível. Vende rápido e tem boa margem de
+                  lucro para revendedores."
+                </p>
+                <div class="mt-3">
+                  <small class="text-muted">
+                    <i class="bi bi-basket me-1"></i>Cell Express
+                  </small>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Revendedor 5 -->
+          <div class="col-lg-4 col-md-6">
+            <div class="card opiniao-card shadow-sm">
+              <div class="card-body">
+                <div class="d-flex align-items-center mb-3">
+                  <!-- <img
+                    src="https://via.placeholder.com/60x60/6c757d/ffffff?text=PL"
+                    alt="Paulo Lima"
+                    class="revendedor-avatar me-3"
+                  /> -->
+                  <div>
+                    <h6 class="mb-1">Paulo Lima</h6>
+                    <div class="estrelas mb-1">
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-half"></i>
+                    </div>
+                    <span class="badge bg-danger badge-experiencia"
+                      >15 anos</span
+                    >
+                  </div>
+                </div>
+                <p class="card-text">
+                  "Samsung A54 é o campeão de vendas na faixa dos R$ 1.200.
+                  Equilíbrio perfeito entre preço e qualidade. Estoque sempre
+                  acaba rápido!"
+                </p>
+                <div class="mt-3">
+                  <small class="text-muted">
+                    <i class="bi bi-phone me-1"></i>Lima Tech Store
+                  </small>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Revendedor 6 -->
+          <div class="col-lg-4 col-md-6">
+            <div class="card opiniao-card shadow-sm">
+              <div class="card-body">
+                <div class="d-flex align-items-center mb-3">
+                  <!-- <img
+                    src="https://via.placeholder.com/60x60/495057/ffffff?text=TC"
+                    alt="Tatiane Costa"
+                    class="revendedor-avatar me-3"
+                  /> -->
+                  <div>
+                    <h6 class="mb-1">Tatiane Costa</h6>
+                    <div class="estrelas mb-1">
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                    </div>
+                    <span class="badge bg-success badge-experiencia"
+                      >7 anos</span
+                    >
+                  </div>
+                </div>
+                <p class="card-text">
+                  "Poco F5 está revolucionando o mercado intermediário.
+                  Performance de flagship por metade do preço. Clientes sempre
+                  voltam satisfeitos."
+                </p>
+                <div class="mt-3">
+                  <small class="text-muted">
+                    <i class="bi bi-building me-1"></i>Connect Mobile
+                  </small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-light py-4">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-6">
+            <img src="../assets/image/logo.png" alt="" class="logo" />
+            <p>
+              Seu portal para saber como está o mercado de dispositivos
+              eletrônicos.
+            </p>
+          </div>
+          <div class="col-md-6 text-md-end">
+            <p>
+              &copy; 2025 AVALIACELL - Projeto de Software. Todos os direitos
+              reservados.
+            </p>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+      // Theme Switcher
+      document
+        .getElementById("themeSwitcher")
+        .addEventListener("click", function () {
+          const html = document.documentElement;
+          const themeIcon = this.querySelector("i");
+
+          if (html.getAttribute("data-bs-theme") === "dark") {
+            html.removeAttribute("data-bs-theme");
+            themeIcon.className = "bi bi-sun-fill";
+          } else {
+            html.setAttribute("data-bs-theme", "dark");
+            themeIcon.className = "bi bi-moon-fill";
+          }
+        });
+
+      // Month Selector
+      document
+        .getElementById("monthSelect")
+        .addEventListener("change", function () {
+          loadRankingData(this.value);
+        });
+
+      // Load ranking data from separate JSON files
+      async function loadRankingData(month) {
+        const tableBody = document.getElementById("rankingTableBody");
+        const loadingRow = document.getElementById("loadingRow");
+
+        // Show loading
+        loadingRow.style.display = "table-row";
+        tableBody.innerHTML = "";
+        tableBody.appendChild(loadingRow);
+
+        try {
+          // Simulate API delay
+          await new Promise((resolve) => setTimeout(resolve, 800));
+
+          // CAMINHO CORRETO: volta uma pasta (../) pra achar a pasta data
+          const fileName = `melhores-avaliacoes-${month}.json`;
+          const filePath = `../data/${fileName}`;
+
+          console.log(`Carregando: ${filePath}`);
+
+          const response = await fetch(filePath);
+
+          if (!response.ok) {
+            throw new Error(`Arquivo não encontrado: ${fileName}`);
+          }
+
+          const monthData = await response.json();
+
+          // Remove loading
+          loadingRow.style.display = "none";
+
+          // Populate table
+          monthData.dispositivos.forEach((device, index) => {
+            const row = document.createElement("tr");
+
+            // Get ranking badge class
+            let badgeClass = "badge-4-10";
+            if (index === 0) badgeClass = "badge-1";
+            else if (index === 1) badgeClass = "badge-2";
+            else if (index === 2) badgeClass = "badge-3";
+
+            // Get trend icon
+            let trendIcon = "bi-dash-circle";
+            let trendClass = "price-stable";
+            let trendText = "Estável";
+
+            if (device.tendencia === "up") {
+              trendIcon = "bi-arrow-up-circle";
+              trendClass = "price-up";
+              trendText = "Em alta";
+            } else if (device.tendencia === "down") {
+              trendIcon = "bi-arrow-down-circle";
+              trendClass = "price-down";
+              trendText = "Em baixa";
+            }
+
+            row.innerHTML = `
+                    <td>
+                        <span class="badge badge-ranking ${badgeClass}">
+                            ${index + 1}
+                        </span>
+                    </td>
+                    <td>
+                        <div class="d-flex align-items-center">
+                            <img src="${device.imagem}" alt="${
+              device.modelo
+            }" class="device-img me-3">
+                            <div>
+                                <strong>${device.modelo}</strong>
+                            </div>
+                        </div>
+                    </td>
+                    <td>${device.marca}</td>
+                    <td>${device.ano}</td>
+                    <td>
+                        <small>
+                            ${device.configuracao.ram}<br>
+                            ${device.configuracao.armazenamento}<br>
+                            ${device.configuracao.processador}
+                        </small>
+                    </td>
+                    <td>
+                        <span class="badge bg-${
+                          device.estado === "Excelente"
+                            ? "success"
+                            : device.estado === "Bom"
+                            ? "warning"
+                            : "secondary"
+                        }">
+                            ${device.estado}
+                        </span>
+                    </td>
+                    <td>
+                        <strong>R$ ${device.valorRevenda.toLocaleString(
+                          "pt-BR",
+                          { minimumFractionDigits: 2 }
+                        )}</strong>
+                    </td>
+                    <td>
+                        <i class="bi ${trendIcon} ${trendClass} me-1"></i>
+                        <span class="${trendClass}">${trendText}</span>
+                    </td>
+                `;
+
+            tableBody.appendChild(row);
+          });
+        } catch (error) {
+          console.error("Erro ao carregar dados:", error);
+          loadingRow.innerHTML = `
+                <td colspan="8" class="text-center text-danger">
+                    <i class="bi bi-exclamation-triangle fs-1 mb-3"></i>
+                    <h5>Erro ao carregar dados</h5>
+                    <p class="mb-3">${error.message}</p>
+                    <div class="alert alert-info text-start small">
+                        <strong>Caminho procurado:</strong><br>
+                        <code>${filePath}</code>
+                    </div>
+                    <button class="btn btn-primary mt-3" onclick="loadRankingData('${month}')">
+                        <i class="bi bi-arrow-clockwise"></i> Tentar Novamente
+                    </button>
+                </td>
+            `;
+        }
+      }
+
+      // Load initial data
+      document.addEventListener("DOMContentLoaded", function () {
+        loadRankingData("novembro");
+      });
+    </script>
+  </body>
+</html>
